@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f1ecdf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Horizontal snap-scroll for testimonials */
+.snap-x-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-x-scroll::-webkit-scrollbar {
+  display: none;
+}
+.snap-x-scroll {
+  scrollbar-width: none;
+}
+
+/* Smooth FAQ accordion */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 250ms ease;
+}
+.faq-panel.open {
+  grid-template-rows: 1fr;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+
+/* Pad bottom to clear sticky call CTA on mobile */
+@media (max-width: 767px) {
+  .pad-sticky {
+    padding-bottom: 96px;
+  }
+}

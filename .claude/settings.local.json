@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(cp /Users/brian.pimpsss/.claude/projects/-Users-brian-pimpsss-sorted-projects-website-templates/12593166-a732-4ce9-a491-4240d6c0101f/tool-results/webfetch-1779849939016-ksdhrc.bin handoff.bin && file handoff.bin)",
+      "Bash(gunzip -c handoff.bin)",
+      "Bash(tar -tf handoff.tar)",
+      "Bash(tar -xf handoff.tar -C design_handoff)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npm view *)",
+      "Bash(python3 -c \"import json,sys; vs=json.load\\(sys.stdin\\); print\\('\\\\\\\\n'.join\\([v for v in vs if v.startswith\\('14.2.'\\)][-10:]\\)\\)\")"
+    ]
+  }
+}

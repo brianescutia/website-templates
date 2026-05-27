@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Arvin Auto & Tire Co. — Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"/>
+<style>
+  html, body { margin: 0; background: #E8E2D0; }
+  body { font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  /* hide scrollbars inside the phone */
+  .phone-scroll::-webkit-scrollbar { display: none; }
+  .phone-scroll { scrollbar-width: none; }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="landing-page.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState } = React;
+
+// Hand-off notes — what a Claude Code agent would receive next to this design
+function HandoffNotes() {
+  const T = {
+    ink: '#151311', muted: '#7A726A', brand: '#D03F1E', navy: '#0E2440',
+    cream2: '#E8E1CE', line: 'rgba(21,19,17,0.10)', card: '#FFFFFF',
+    display: '"Bricolage Grotesque", system-ui, sans-serif',
+    body: '"Geist", system-ui, sans-serif',
+    mono: '"Geist Mono", ui-monospace, monospace',
+  };
+  const Row = ({ label, children }) => (
+    <div style={{ display: 'flex', gap: 12, padding: '10px 0', borderBottom: `1px solid ${T.line}` }}>
+      <div style={{ width: 96, flexShrink: 0, fontFamily: T.mono, fontSize: 10, color: T.muted, textTransform: 'uppercase', letterSpacing: '0.1em', paddingTop: 2 }}>{label}</div>
+      <div style={{ flex: 1, fontFamily: T.body, fontSize: 13, color: T.ink, lineHeight: 1.5 }}>{children}</div>
+    </div>
+  );
+  const Swatch = ({ c, name, hex }) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ width: 22, height: 22, borderRadius: 6, background: c, border: `1px solid ${T.line}` }}/>
+      <div>
+        <div style={{ fontFamily: T.body, fontSize: 12, fontWeight: 600, color: T.ink }}>{name}</div>
+        <div style={{ fontFamily: T.mono, fontSize: 10, color: T.muted }}>{hex}</div>
+      </div>
+    </div>
+  );
+  return (
+    <div style={{
+      width: 360, padding: 22, background: T.card, borderRadius: 18,
+      border: `1px solid ${T.line}`, fontFamily: T.body, color: T.ink,
+    }}>
+      <div style={{ fontFamily: T.mono, fontSize: 10, color: T.brand, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 500 }}>
+        ── Handoff notes
+      </div>
+      <h2 style={{ fontFamily: T.display, fontWeight: 600, fontSize: 24, letterSpacing: '-0.02em', margin: '8px 0 0', lineHeight: 1.1 }}>
+        Ready for React / Next.js implementation
+      </h2>
+      <p style={{ fontSize: 13, color: T.muted, marginTop: 8, lineHeight: 1.5 }}>
+        This mockup is rendered with inline styles for speed of iteration. Build target:
+        Next.js 14 (App Router) + Tailwind + shadcn/ui. Sections map 1:1 to the components below.
+      </p>
+
+      <div style={{ marginTop: 16 }}>
+        <Row label="Stack">Next.js 14 · Tailwind · shadcn/ui · React Hook Form + Zod · Resend for form email</Row>
+        <Row label="Routes">/ (landing) · /api/quote (POST → email + DB)</Row>
+        <Row label="Components">
+          <code style={{ fontFamily: T.mono, fontSize: 11.5 }}>
+            &lt;TopBar&gt; &lt;Hero&gt; &lt;Services&gt; &lt;WhyChooseUs&gt; &lt;HowItWorks&gt; &lt;QuoteForm&gt; &lt;Testimonials&gt; &lt;FAQ&gt; &lt;Contact&gt; &lt;StickyCall&gt;
+          </code>
+        </Row>
+        <Row label="Mobile-first">Designed at 390px. Tailwind breakpoints: sm:640, md:768, lg:1024. Two-column services & three-column how-it-works at md+.</Row>
+        <Row label="Forms">
+          React Hook Form + Zod. Required: name, phone (E.164 normalized), vehicle, service. Honeypot + rate-limit on /api/quote.
+        </Row>
+        <Row label="Follow-up">
+          On submit: persist lead → send shop email + SMS via Twilio → schedule "no missed follow-up" reminder 4h later.
+        </Row>
+        <Row label="Tracking">GA4 events: call_click, quote_submit, faq_open, scroll_depth. Phone CTAs use tel: + analytics passthrough.</Row>
+        <Row label="A11y">Semantic landmarks, focus states on all interactive, FAQ accordion uses aria-expanded, sticky call has aria-label.</Row>
+        <Row label="Perf">Static rendering of landing. Real images via next/image (AVIF/WebP, sizes attr). LCP target &lt; 1.8s on 4G.</Row>
+      </div>
+
+      <div style={{ marginTop: 20 }}>
+        <div style={{ fontFamily: T.mono, fontSize: 10, color: T.muted, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Tokens</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <Swatch c="#F1ECDF" name="bg/cream" hex="#F1ECDF"/>
+          <Swatch c="#151311" name="ink" hex="#151311"/>
+          <Swatch c="#D03F1E" name="brand" hex="#D03F1E"/>
+          <Swatch c="#0E2440" name="navy" hex="#0E2440"/>
+          <Swatch c="#E8E1CE" name="cream-2" hex="#E8E1CE"/>
+          <Swatch c="#F2C744" name="accent/yellow" hex="#F2C744"/>
+        </div>
+      </div>
+
+      <div style={{ marginTop: 20 }}>
+        <div style={{ fontFamily: T.mono, fontSize: 10, color: T.muted, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>Type</div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div><span style={{ fontFamily: '"Bricolage Grotesque"', fontWeight: 600, fontSize: 22, letterSpacing: '-0.02em' }}>Bricolage Grotesque</span> <span style={{ fontFamily: T.mono, fontSize: 11, color: T.muted }}>— display, 500/600</span></div>
+          <div><span style={{ fontFamily: 'Geist', fontSize: 15 }}>Geist</span> <span style={{ fontFamily: T.mono, fontSize: 11, color: T.muted }}>— body, 400/500/600</span></div>
+          <div><span style={{ fontFamily: '"Geist Mono"', fontSize: 13 }}>Geist Mono</span> <span style={{ fontFamily: T.mono, fontSize: 11, color: T.muted }}>— labels, 9–11px UPPERCASE</span></div>
+        </div>
+      </div>
+
+      <div style={{
+        marginTop: 20, padding: 14, borderRadius: 12, background: T.cream2,
+        fontSize: 12, color: T.ink, lineHeight: 1.5,
+      }}>
+        <strong style={{ fontFamily: T.display, fontWeight: 600 }}>Placeholders to replace:</strong>{' '}
+        shop exterior photo, mechanic-at-work photo, owner family portrait, Google Maps embed,
+        real review screenshots from Google Business Profile.
+      </div>
+    </div>
+  );
+}
+
+// Section preview tile — shows section name + a thumbnail strip from the live phone
+function SectionLegend() {
+  const T = {
+    ink: '#151311', muted: '#7A726A', brand: '#D03F1E',
+    line: 'rgba(21,19,17,0.10)', card: '#FFFFFF',
+    display: '"Bricolage Grotesque", system-ui, sans-serif',
+    mono: '"Geist Mono", ui-monospace, monospace',
+  };
+  const sections = [
+    ['01', 'Hero',           'Trust badge · headline · two CTAs · stats strip'],
+    ['02', 'Services',       '8-tile grid · "not sure?" callout'],
+    ['03', 'Why choose us',  'Dark band · 5 reasons with yellow accents'],
+    ['04', 'How it works',   '3 numbered steps · plain language'],
+    ['05', 'Quote form',     'Live React state · success state · honest copy'],
+    ['06', 'Testimonials',   'Horizontal snap scroll · 3 cards with star ratings'],
+    ['07', 'FAQ',            'Accordion · 5 questions · plain answers'],
+    ['08', 'Contact',        'Navy band · stylized map · address/phone/hours'],
+    ['09', 'Sticky call',    'Always-visible bottom CTA on mobile'],
+  ];
+  return (
+    <div style={{
+      width: 360, padding: 22, background: T.card, borderRadius: 18,
+      border: `1px solid ${T.line}`, color: T.ink,
+    }}>
+      <div style={{ fontFamily: T.mono, fontSize: 10, color: T.brand, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 500 }}>
+        ── Section index
+      </div>
+      <h2 style={{ fontFamily: T.display, fontWeight: 600, fontSize: 24, letterSpacing: '-0.02em', margin: '8px 0 0', lineHeight: 1.1 }}>
+        Nine sections, mobile-first.
+      </h2>
+      <p style={{ fontFamily: 'Geist', fontSize: 13, color: T.muted, marginTop: 8, lineHeight: 1.5 }}>
+        Scroll the phone on the left to walk through them. The sticky call CTA is anchored to the device frame.
+      </p>
+      <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column' }}>
+        {sections.map(([n, title, desc]) => (
+          <div key={n} style={{
+            display: 'flex', gap: 14, padding: '12px 0',
+            borderTop: `1px solid ${T.line}`,
+          }}>
+            <div style={{
+              width: 30, fontFamily: T.mono, fontSize: 11, color: T.muted, paddingTop: 2,
+            }}>{n}</div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontFamily: T.display, fontWeight: 600, fontSize: 15, letterSpacing: '-0.015em' }}>{title}</div>
+              <div style={{ fontFamily: 'Geist', fontSize: 12.5, color: T.muted, marginTop: 2, lineHeight: 1.4 }}>{desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Phone with the landing page in it, plus a sticky-call overlay positioned
+// over the device's screen area.
+function PhonePreview() {
+  return (
+    <div style={{ width: 402, height: 874 }}>
+      <IOSDevice width={402} height={874}>
+        <div className="phone-scroll" style={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
+          <div style={{ paddingTop: 50 /* clear status bar */ }}>
+            <LandingPage/>
+          </div>
+        </div>
+      </IOSDevice>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="landing" title="Arvin Auto & Tire — Landing Page" subtitle="Mobile-first homepage · 390px target · ready for React/Next.js handoff">
+        <DCArtboard id="phone" label="01 · Live preview" width={402} height={874}>
+          <PhonePreview/>
+        </DCArtboard>
+        <DCArtboard id="legend" label="02 · Sections" width={404} height={874}>
+          <SectionLegend/>
+        </DCArtboard>
+        <DCArtboard id="handoff" label="03 · Handoff notes" width={404} height={874}>
+          <HandoffNotes/>
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
